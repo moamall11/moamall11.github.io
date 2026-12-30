@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authorization Complete — VidEngine</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --err: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 560px;
+      width: 100%;
+      padding: 28px;
+    }
+    h1 { margin: 0 0 10px; font-size: 1.5rem; }
+    p { color: var(--muted); margin: 0 0 16px; line-height: 1.55; }
+    .code-box {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+      word-break: break-all;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .btn {
+      display: inline-block;
+      border: none;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 11px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      margin-right: 10px;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .status { margin-top: 12px; font-size: 0.9rem; color: var(--ok); min-height: 1.2em; }
+    .error { color: var(--err); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="title">Connecting VidEngine...</h1>
+    <p id="desc">Reading your Google authorization response.</p>
+    <div id="codeWrap" style="display:none;">
+      <div class="code-box" id="codeBox"></div>
+      <button class="btn" id="copyBtn" type="button">Copy Code</button>
+      <a class="btn btn-secondary" href="https://t.me/VidEngineAI_bot">Return to Telegram</a>
+      <div class="status" id="status"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+      const error = params.get("error");
+      const title = document.getElementById("title");
+      const desc = document.getElementById("desc");
+      const codeWrap = document.getElementById("codeWrap");
+      const codeBox = document.getElementById("codeBox");
+      const copyBtn = document.getElementById("copyBtn");
+      const status = document.getElementById("status");
+
+      if (error) {
+        title.textContent = "Authorization Cancelled or Denied";
+        title.classList.add("error");
+        desc.textContent = "Google returned an error (" + error + "). Return to @VidEngineAI_bot in Telegram to try again.";
+        return;
+      }
+
+      if (!code) {
+        title.textContent = "No Authorization Code Found";
+        desc.textContent = "This page is used to complete Google OAuth sign-in for VidEngine. Start the connection from @VidEngineAI_bot on Telegram.";
+        return;
+      }
+
+      title.textContent = "Authorization Successful";
+      desc.textContent = "Copy the code below and paste it back into @VidEngineAI_bot on Telegram to finish connecting your YouTube channel.";
+      codeBox.textContent = code;
+      codeWrap.style.display = "block";
+
+      // Remove code from address bar history for cleaner privacy
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+
+      copyBtn.addEventListener("click", async function () {
+        try {
+          await navigator.clipboard.writeText(code);
+          status.textContent = "Copied! Now paste it into Telegram.";
+        } catch (e) {
+          const range = document.createRange();
+          range.selectNodeContents(codeBox);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          status.textContent = "Selected! Tap Copy, then paste it into Telegram.";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
