@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VidEngine — Automated YouTube Studio for Telegram</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { font-size: 1.35rem; font-weight: 700; color: var(--text); text-decoration: none; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 0.95rem; }
+    nav a:hover { color: var(--accent); }
+    h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 16px; }
+    h2 { font-size: 1.35rem; margin-top: 36px; margin-bottom: 12px; color: var(--accent); }
+    p { color: var(--muted); margin: 0 0 16px; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--text); }
+    .card p { margin: 0; font-size: 0.92rem; }
+    .notice {
+      background: var(--card);
+      border-left: 4px solid var(--accent);
+      padding: 16px 18px;
+      border-radius: 6px;
+      margin-top: 28px;
+      font-size: 0.93rem;
+    }
+    a { color: var(--accent); }
+    footer {
+      margin-top: 52px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="/">VidEngine</a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Automate Your YouTube Video Production &amp; Publishing from Telegram</h1>
+      <p>
+        <strong>VidEngine</strong> is a Telegram-based creator workflow tool (<code>@VidEngineAI_bot</code>) that helps YouTube channel owners plan episodic video series, assemble AI-assisted scripts, voiceovers, and thumbnails, and publish scheduled uploads directly to their authorized YouTube channels.
+      </p>
+      <a class="btn" href="https://t.me/VidEngineAI_bot" target="_blank" rel="noopener noreferrer">Open VidEngine on Telegram</a>
+
+      <h2>How VidEngine Works</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>1. Connect Your Channel</h3>
+          <p>Authorize your YouTube channel securely using Google OAuth 2.0. You choose which channel to connect and can revoke access at any time.</p>
+        </div>
+        <div class="card">
+          <h3>2. Configure Style &amp; Schedule</h3>
+          <p>Set your topic niche, target duration, voice provider, playlist series preferences, video privacy status, and publishing cadence inside Telegram.</p>
+        </div>
+        <div class="card">
+          <h3>3. Automated Production</h3>
+          <p>VidEngine generates scripts, voiceovers, multi-part video assemblies, and custom thumbnails according to the settings you explicitly approve.</p>
+        </div>
+        <div class="card">
+          <h3>4. Direct YouTube Publishing</h3>
+          <p>Using YouTube API Services, VidEngine uploads your videos, attaches custom thumbnails, and organizes multi-part episodes into channel playlists.</p>
+        </div>
+      </div>
+
+      <h2>Google &amp; YouTube API Transparency</h2>
+      <div class="notice">
+        <p>
+          VidEngine uses <strong>YouTube API Services</strong> to upload user-approved videos, attach custom thumbnails, create and update channel playlists, and update video metadata strictly on channels you explicitly authorize. By using VidEngine, you agree to be bound by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">YouTube Terms of Service</a> and acknowledge the <a href="https://www.google.com/policies/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
+        </p>
+        <p style="margin-bottom:0;">
+          VidEngine's use and transfer to any other app of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.
+        </p>
+      </div>
+
+      <h2>Support &amp; Contact</h2>
+      <p>
+        For technical support, data deletion requests, or questions about VidEngine, contact the developer at
+        <a href="mailto:moamall2016@gmail.com">moamall2016@gmail.com</a>.
+      </p>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 VidEngine</span>
+      <div>
+        <a href="/privacy.html">Privacy Policy</a> &middot;
+        <a href="/terms.html">Terms of Service</a> &middot;
+        <a href="mailto:moamall2016@gmail.com">moamall2016@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
