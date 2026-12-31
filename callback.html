@@ -77,7 +77,7 @@
     <div id="codeWrap" style="display:none;">
       <div class="code-box" id="codeBox"></div>
       <button class="btn" id="copyBtn" type="button">Copy Code</button>
-      <a class="btn btn-secondary" href="https://t.me/VidEngineAI_bot">Return to Telegram</a>
+      <a class="btn btn-secondary" href="https://t.me/VidEngine_bot">Return to Telegram</a>
       <div class="status" id="status"></div>
     </div>
   </div>
@@ -97,18 +97,18 @@
       if (error) {
         title.textContent = "Authorization Cancelled or Denied";
         title.classList.add("error");
-        desc.textContent = "Google returned an error (" + error + "). Return to @VidEngineAI_bot in Telegram to try again.";
+        desc.textContent = "Google returned an error (" + error + "). Return to @VidEngine_bot in Telegram to try again.";
         return;
       }
 
       if (!code) {
         title.textContent = "No Authorization Code Found";
-        desc.textContent = "This page is used to complete Google OAuth sign-in for VidEngine. Start the connection from @VidEngineAI_bot on Telegram.";
+        desc.textContent = "This page is used to complete Google OAuth sign-in for VidEngine. Start the connection from @VidEngine_bot on Telegram.";
         return;
       }
 
       title.textContent = "Authorization Successful";
-      desc.textContent = "Copy the code below and paste it back into @VidEngineAI_bot on Telegram to finish connecting your YouTube channel.";
+      desc.textContent = "Copy the code below and paste it back into @VidEngine_bot on Telegram to finish connecting your YouTube channel.";
       codeBox.textContent = code;
       codeWrap.style.display = "block";
 
