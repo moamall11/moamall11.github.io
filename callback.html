@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Authorization Complete — VidEngine</title>
+  <title>Complete Sign-in in Telegram — VidEngine</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -37,17 +37,6 @@
     }
     h1 { margin: 0 0 10px; font-size: 1.5rem; }
     p { color: var(--muted); margin: 0 0 16px; line-height: 1.55; }
-    .code-box {
-      background: #0b1220;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.88rem;
-      word-break: break-all;
-      color: var(--accent);
-      margin-bottom: 16px;
-    }
     .btn {
       display: inline-block;
       border: none;
@@ -61,12 +50,6 @@
       text-decoration: none;
       margin-right: 10px;
     }
-    .btn-secondary {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .status { margin-top: 12px; font-size: 0.9rem; color: var(--ok); min-height: 1.2em; }
     .error { color: var(--err); }
   </style>
 </head>
@@ -74,62 +57,37 @@
   <div class="card">
     <h1 id="title">Connecting VidEngine...</h1>
     <p id="desc">Reading your Google authorization response.</p>
-    <div id="codeWrap" style="display:none;">
-      <div class="code-box" id="codeBox"></div>
-      <button class="btn" id="copyBtn" type="button">Copy Code</button>
-      <a class="btn btn-secondary" href="https://t.me/VidEngine_bot">Return to Telegram</a>
-      <div class="status" id="status"></div>
+    <div id="returnWrap" style="display:none;">
+      <a class="btn" href="https://t.me/VidEngine_bot">Return to Telegram</a>
     </div>
   </div>
 
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
-      const code = params.get("code");
       const error = params.get("error");
       const title = document.getElementById("title");
       const desc = document.getElementById("desc");
-      const codeWrap = document.getElementById("codeWrap");
-      const codeBox = document.getElementById("codeBox");
-      const copyBtn = document.getElementById("copyBtn");
-      const status = document.getElementById("status");
+      const returnWrap = document.getElementById("returnWrap");
 
       if (error) {
-        title.textContent = "Authorization Cancelled or Denied";
+        title.textContent = "Authorization Was Not Completed";
         title.classList.add("error");
-        desc.textContent = "Google returned an error (" + error + "). Return to @VidEngine_bot in Telegram to try again.";
-        return;
+        desc.textContent = "Google sign-in was canceled or could not be completed. Return to the VidEngine bot and start channel setup again.";
+      } else if (params.has("code")) {
+        title.textContent = "Secure Callback Unavailable";
+        title.classList.add("error");
+        desc.textContent = "Google returned an authorization response, but VidEngine's secure callback service did not process it. Your channel has not been connected. Return to the bot and send /add_channel to retry. Do not copy or share the address-bar contents.";
+      } else {
+        title.textContent = "No Authorization Response";
+        desc.textContent = "This page cannot connect a channel by itself. Start the connection from the VidEngine bot on Telegram.";
       }
 
-      if (!code) {
-        title.textContent = "No Authorization Code Found";
-        desc.textContent = "This page is used to complete Google OAuth sign-in for VidEngine. Start the connection from @VidEngine_bot on Telegram.";
-        return;
-      }
+      returnWrap.style.display = "block";
 
-      title.textContent = "Authorization Successful";
-      desc.textContent = "Copy the code below and paste it back into @VidEngine_bot on Telegram to finish connecting your YouTube channel.";
-      codeBox.textContent = code;
-      codeWrap.style.display = "block";
-
-      // Remove code from address bar history for cleaner privacy
       if (window.history && window.history.replaceState) {
         window.history.replaceState({}, document.title, window.location.pathname);
       }
-
-      copyBtn.addEventListener("click", async function () {
-        try {
-          await navigator.clipboard.writeText(code);
-          status.textContent = "Copied! Now paste it into Telegram.";
-        } catch (e) {
-          const range = document.createRange();
-          range.selectNodeContents(codeBox);
-          const sel = window.getSelection();
-          sel.removeAllRanges();
-          sel.addRange(range);
-          status.textContent = "Selected! Tap Copy, then paste it into Telegram.";
-        }
-      });
     })();
   </script>
 </body>
